@@ -2,7 +2,7 @@
 
 I used a small historical credit dataset to look at which applicant and loan
 attributes are associated with bad outcomes, and to compare several simple
-classifiers. This is a learning project, not a lending decision system.
+classifiers.
 
 **The data**
 
