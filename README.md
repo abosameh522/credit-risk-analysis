@@ -22,7 +22,8 @@ flowchart LR
 
 ## Dataset Source & Scale
 
-- **Scale:** 50,000 consumer loans across 5 annual vintages (`2020-2024`), 20 origination attributes, overall default rate `13.25%` (`14.83%` in 2024 test vintage).
+- **Source:** Realistic **synthetic** LendingClub-style consumer credit origination dataset generated deterministically via `scripts/fetch_data.py` (modeled with correlated FICO/DTI/rate distributions, realistic missingness, and 2023–2024 macro default drift). Not real borrower records.
+- **Scale:** 50,000 synthetic consumer loans across 5 annual vintages (`2020-2024`), 20 origination attributes, overall default rate `13.25%` (`14.83%` in 2024 test vintage).
 - **Split:** Train (`2020-2022`, 29,847 rows) | Validation (`2023`, 10,211 rows) | Sealed Test (`2024`, 9,942 rows).
 
 ## Tech Stack
