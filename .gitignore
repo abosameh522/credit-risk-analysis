@@ -1,43 +1,19 @@
-# Python
-.venv/
-venv/
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-.Python
-
-# Virtual environments
-ENV/
-env/
-
-# Jupyter
-.ipynb_checkpoints/
-
-# Environment variables
-.env
-.env.*
-!.env.example
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Testing
-.coverage
-htmlcov/
-.pytest_cache/
-.tox/
-
-# Build artifacts
-build/
-dist/
 *.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
 
+# Raw data, trained models, and generated reports
+data/raw/
+data/processed/
+models/
+reports/
+*.parquet
+*.joblib
+.env
+.DS_Store
