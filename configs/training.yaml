@@ -1,0 +1,18 @@
+dataset:
+  n_rows: 50000
+  random_seed: 42
+  raw_path: "data/raw/credit_loans.parquet"
+
+split:
+  train_end_year: 2022
+  val_year: 2023
+  test_year: 2024
+
+economics:
+  # Expected financial impact per loan decision (USD)
+  avg_default_loss_usd: 8500.0
+  avg_good_loan_profit_usd: 1400.0
+
+paths:
+  model_path: "models/credit_risk_model.joblib"
+  metrics_path: "reports/evaluation_metrics.json"
