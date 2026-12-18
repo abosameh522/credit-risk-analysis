@@ -1,0 +1,691 @@
+{
+  "dataset": {
+    "total_loans": 300000,
+    "overall_default_rate": 0.19661,
+    "train_loans": 209356,
+    "train_default_rate": 0.20155,
+    "val_loans": 34488,
+    "val_default_rate": 0.23028,
+    "test_loans": 56156,
+    "test_default_rate": 0.15751,
+    "vintage_breakdown": {
+      "2013": {
+        "n_loans": 27493,
+        "default_rate": 0.15669,
+        "mean_loan_amnt": 14730.69,
+        "mean_int_rate": 14.5
+      },
+      "2014": {
+        "n_loans": 45502,
+        "default_rate": 0.183,
+        "mean_loan_amnt": 14611.35,
+        "mean_int_rate": 13.63
+      },
+      "2015": {
+        "n_loans": 76592,
+        "default_rate": 0.20339,
+        "mean_loan_amnt": 14642.9,
+        "mean_int_rate": 12.39
+      },
+      "2016": {
+        "n_loans": 59769,
+        "default_rate": 0.23395,
+        "mean_loan_amnt": 14436.54,
+        "mean_int_rate": 13.09
+      },
+      "2017": {
+        "n_loans": 34488,
+        "default_rate": 0.23028,
+        "mean_loan_amnt": 14333.26,
+        "mean_int_rate": 13.9
+      },
+      "2018": {
+        "n_loans": 56156,
+        "default_rate": 0.15751,
+        "mean_loan_amnt": 14872.29,
+        "mean_int_rate": 13.42
+      }
+    }
+  },
+  "scorecard_top_iv": [
+    {
+      "feature": "sub_grade_num",
+      "iv": 0.48662,
+      "strength": "Strong",
+      "selected": true
+    },
+    {
+      "feature": "int_rate",
+      "iv": 0.45665,
+      "strength": "Strong",
+      "selected": true
+    },
+    {
+      "feature": "term_months",
+      "iv": 0.19904,
+      "strength": "Medium",
+      "selected": true
+    },
+    {
+      "feature": "loan_to_income",
+      "iv": 0.11624,
+      "strength": "Medium",
+      "selected": true
+    },
+    {
+      "feature": "fico_mid",
+      "iv": 0.11381,
+      "strength": "Medium",
+      "selected": true
+    },
+    {
+      "feature": "installment_to_income",
+      "iv": 0.08502,
+      "strength": "Weak",
+      "selected": true
+    },
+    {
+      "feature": "acc_open_past_24mths",
+      "iv": 0.07585,
+      "strength": "Weak",
+      "selected": true
+    },
+    {
+      "feature": "dti",
+      "iv": 0.07445,
+      "strength": "Weak",
+      "selected": true
+    },
+    {
+      "feature": "verification_status",
+      "iv": 0.05623,
+      "strength": "Weak",
+      "selected": true
+    },
+    {
+      "feature": "mort_acc",
+      "iv": 0.03723,
+      "strength": "Weak",
+      "selected": true
+    },
+    {
+      "feature": "mths_since_recent_inq",
+      "iv": 0.033,
+      "strength": "Weak",
+      "selected": true
+    },
+    {
+      "feature": "loan_amnt",
+      "iv": 0.03135,
+      "strength": "Weak",
+      "selected": true
+    }
+  ],
+  "stacking_weights": {
+    "woe_scorecard": -0.1318,
+    "lightgbm_monotonic": 0.1113,
+    "xgboost_monotonic": 0.1527,
+    "catboost": 0.8639
+  },
+  "validation_metrics_2017": {
+    "woe_scorecard": {
+      "roc_auc": 0.70033,
+      "gini": 0.40065,
+      "ks_statistic": 0.28929,
+      "ks_threshold": 0.19797,
+      "pr_auc": 0.39582,
+      "brier_score": 0.16275,
+      "ece": 0.03303,
+      "mean_predicted_pd": 0.19725,
+      "actual_default_rate": 0.23028,
+      "decile_monotonicity": {
+        "spearman_rho": 1.0,
+        "monotonic_violations": 0,
+        "is_strictly_monotonic": true,
+        "top_to_bottom_decile_lift": 10.22
+      }
+    },
+    "lightgbm_monotonic": {
+      "roc_auc": 0.71189,
+      "gini": 0.42377,
+      "ks_statistic": 0.30613,
+      "ks_threshold": 0.20073,
+      "pr_auc": 0.41239,
+      "brier_score": 0.16038,
+      "ece": 0.0289,
+      "mean_predicted_pd": 0.2062,
+      "actual_default_rate": 0.23028,
+      "decile_monotonicity": {
+        "spearman_rho": 1.0,
+        "monotonic_violations": 0,
+        "is_strictly_monotonic": true,
+        "top_to_bottom_decile_lift": 12.14
+      }
+    },
+    "xgboost_monotonic": {
+      "roc_auc": 0.71242,
+      "gini": 0.42484,
+      "ks_statistic": 0.30449,
+      "ks_threshold": 0.21506,
+      "pr_auc": 0.41445,
+      "brier_score": 0.16009,
+      "ece": 0.02718,
+      "mean_predicted_pd": 0.20555,
+      "actual_default_rate": 0.23028,
+      "decile_monotonicity": {
+        "spearman_rho": 1.0,
+        "monotonic_violations": 0,
+        "is_strictly_monotonic": true,
+        "top_to_bottom_decile_lift": 12.98
+      }
+    },
+    "catboost": {
+      "roc_auc": 0.71277,
+      "gini": 0.42554,
+      "ks_statistic": 0.30852,
+      "ks_threshold": 0.19092,
+      "pr_auc": 0.41321,
+      "brier_score": 0.16006,
+      "ece": 0.02578,
+      "mean_predicted_pd": 0.20572,
+      "actual_default_rate": 0.23028,
+      "decile_monotonicity": {
+        "spearman_rho": 1.0,
+        "monotonic_violations": 0,
+        "is_strictly_monotonic": true,
+        "top_to_bottom_decile_lift": 13.58
+      }
+    },
+    "calibrated_stack": {
+      "roc_auc": 0.71496,
+      "gini": 0.42991,
+      "ks_statistic": 0.30792,
+      "ks_threshold": 0.23077,
+      "pr_auc": 0.40971,
+      "brier_score": 0.15867,
+      "ece": 0.0,
+      "mean_predicted_pd": 0.23028,
+      "actual_default_rate": 0.23028,
+      "decile_monotonicity": {
+        "spearman_rho": 1.0,
+        "monotonic_violations": 0,
+        "is_strictly_monotonic": true,
+        "top_to_bottom_decile_lift": 14.66
+      }
+    }
+  },
+  "sealed_test_metrics_2018": {
+    "woe_scorecard": {
+      "roc_auc": 0.69427,
+      "gini": 0.38855,
+      "ks_statistic": 0.28769,
+      "ks_threshold": 0.17553,
+      "pr_auc": 0.28236,
+      "brier_score": 0.12603,
+      "ece": 0.02691,
+      "mean_predicted_pd": 0.18441,
+      "actual_default_rate": 0.15751,
+      "decile_monotonicity": {
+        "spearman_rho": 1.0,
+        "monotonic_violations": 0,
+        "is_strictly_monotonic": true,
+        "top_to_bottom_decile_lift": 9.55
+      }
+    },
+    "lightgbm_monotonic": {
+      "roc_auc": 0.71366,
+      "gini": 0.42732,
+      "ks_statistic": 0.31858,
+      "ks_threshold": 0.19004,
+      "pr_auc": 0.30356,
+      "brier_score": 0.1255,
+      "ece": 0.03591,
+      "mean_predicted_pd": 0.19243,
+      "actual_default_rate": 0.15751,
+      "decile_monotonicity": {
+        "spearman_rho": 1.0,
+        "monotonic_violations": 0,
+        "is_strictly_monotonic": true,
+        "top_to_bottom_decile_lift": 13.42
+      }
+    },
+    "xgboost_monotonic": {
+      "roc_auc": 0.71226,
+      "gini": 0.42452,
+      "ks_statistic": 0.31426,
+      "ks_threshold": 0.1852,
+      "pr_auc": 0.30325,
+      "brier_score": 0.12539,
+      "ece": 0.0351,
+      "mean_predicted_pd": 0.19166,
+      "actual_default_rate": 0.15751,
+      "decile_monotonicity": {
+        "spearman_rho": 1.0,
+        "monotonic_violations": 0,
+        "is_strictly_monotonic": true,
+        "top_to_bottom_decile_lift": 13.36
+      }
+    },
+    "catboost": {
+      "roc_auc": 0.71384,
+      "gini": 0.42768,
+      "ks_statistic": 0.31698,
+      "ks_threshold": 0.18846,
+      "pr_auc": 0.30555,
+      "brier_score": 0.12454,
+      "ece": 0.03413,
+      "mean_predicted_pd": 0.19164,
+      "actual_default_rate": 0.15751,
+      "decile_monotonicity": {
+        "spearman_rho": 1.0,
+        "monotonic_violations": 0,
+        "is_strictly_monotonic": true,
+        "top_to_bottom_decile_lift": 13.0
+      }
+    },
+    "calibrated_stack": {
+      "roc_auc": 0.71515,
+      "gini": 0.43029,
+      "ks_statistic": 0.32004,
+      "ks_threshold": 0.21276,
+      "pr_auc": 0.30058,
+      "brier_score": 0.1267,
+      "ece": 0.05784,
+      "mean_predicted_pd": 0.21535,
+      "actual_default_rate": 0.15751,
+      "decile_monotonicity": {
+        "spearman_rho": 1.0,
+        "monotonic_violations": 0,
+        "is_strictly_monotonic": true,
+        "top_to_bottom_decile_lift": 12.46
+      }
+    }
+  },
+  "calibration_impact_2018": {
+    "uncalibrated_stack": {
+      "brier_score": 0.12465,
+      "ece": 0.03539,
+      "mean_predicted_pd": 0.1929,
+      "actual_default_rate": 0.15751
+    },
+    "calibrated_stack": {
+      "brier_score": 0.1267,
+      "ece": 0.05784,
+      "mean_predicted_pd": 0.21535,
+      "actual_default_rate": 0.15751
+    }
+  },
+  "champion_bootstrap_ci95": {
+    "roc_auc_ci95": {
+      "low": 0.70984,
+      "high": 0.72049
+    },
+    "gini_ci95": {
+      "low": 0.41969,
+      "high": 0.44099
+    },
+    "ks_ci95": {
+      "low": 0.31013,
+      "high": 0.33013
+    },
+    "pr_auc_ci95": {
+      "low": 0.29194,
+      "high": 0.30865
+    },
+    "brier_ci95": {
+      "low": 0.12508,
+      "high": 0.12817
+    }
+  },
+  "underwriting_policy_val_2017": {
+    "optimal_expected_profit_hurdle_usd": -75.0,
+    "val_profit_at_hurdle_usd": 5469933.07,
+    "val_approval_rate_at_hurdle": 0.234,
+    "optimal_pd_threshold": 0.05,
+    "val_profit_at_pd_threshold_usd": -342413.96
+  },
+  "underwriting_economics_test_2018": {
+    "n_test_loans": 56156,
+    "approve_all": {
+      "approval_rate": 1.0,
+      "realized_profit_usd": 5945813.86,
+      "default_rate": 0.15751
+    },
+    "grade_ac_heuristic": {
+      "approval_rate": 0.7605,
+      "realized_profit_usd": -7344590.87,
+      "default_rate": 0.12146
+    },
+    "expected_profit_policy": {
+      "hurdle_usd": -75.0,
+      "approval_rate": 0.2776,
+      "realized_profit_usd": 16962913.32,
+      "profit_lift_vs_approve_all_usd": 11017099.46,
+      "profit_lift_vs_grade_ac_usd": 24307504.19,
+      "default_rate": 0.12047
+    },
+    "pd_threshold_policy": {
+      "pd_threshold": 0.05,
+      "approval_rate": 0.0896,
+      "realized_profit_usd": -797807.15,
+      "profit_lift_vs_approve_all_usd": -6743621.01,
+      "default_rate": 0.02366
+    },
+    "efficient_frontier": [
+      {
+        "approval_rate": 0.1,
+        "realized_profit_usd": 12370347.21,
+        "profit_per_approved_loan_usd": 2202.7,
+        "approved_default_rate": 0.15474,
+        "mean_approved_pd": 0.2512
+      },
+      {
+        "approval_rate": 0.15,
+        "realized_profit_usd": 14705439.51,
+        "profit_per_approved_loan_usd": 1745.87,
+        "approved_default_rate": 0.14401,
+        "mean_approved_pd": 0.2305
+      },
+      {
+        "approval_rate": 0.2,
+        "realized_profit_usd": 16911694.78,
+        "profit_per_approved_loan_usd": 1505.8,
+        "approved_default_rate": 0.1373,
+        "mean_approved_pd": 0.219
+      },
+      {
+        "approval_rate": 0.25,
+        "realized_profit_usd": 17217352.63,
+        "profit_per_approved_loan_usd": 1226.39,
+        "approved_default_rate": 0.12508,
+        "mean_approved_pd": 0.19457
+      },
+      {
+        "approval_rate": 0.3,
+        "realized_profit_usd": 17812904.59,
+        "profit_per_approved_loan_usd": 1057.33,
+        "approved_default_rate": 0.11949,
+        "mean_approved_pd": 0.18249
+      },
+      {
+        "approval_rate": 0.35,
+        "realized_profit_usd": 18489554.96,
+        "profit_per_approved_loan_usd": 940.7,
+        "approved_default_rate": 0.11758,
+        "mean_approved_pd": 0.178
+      },
+      {
+        "approval_rate": 0.4,
+        "realized_profit_usd": 18879015.41,
+        "profit_per_approved_loan_usd": 840.49,
+        "approved_default_rate": 0.11321,
+        "mean_approved_pd": 0.17079
+      },
+      {
+        "approval_rate": 0.45,
+        "realized_profit_usd": 19195351.02,
+        "profit_per_approved_loan_usd": 759.61,
+        "approved_default_rate": 0.11262,
+        "mean_approved_pd": 0.1692
+      },
+      {
+        "approval_rate": 0.5,
+        "realized_profit_usd": 19047806.11,
+        "profit_per_approved_loan_usd": 678.39,
+        "approved_default_rate": 0.11194,
+        "mean_approved_pd": 0.16665
+      },
+      {
+        "approval_rate": 0.55,
+        "realized_profit_usd": 19289009.42,
+        "profit_per_approved_loan_usd": 624.52,
+        "approved_default_rate": 0.113,
+        "mean_approved_pd": 0.1678
+      },
+      {
+        "approval_rate": 0.6,
+        "realized_profit_usd": 19131128.98,
+        "profit_per_approved_loan_usd": 567.79,
+        "approved_default_rate": 0.11305,
+        "mean_approved_pd": 0.16733
+      },
+      {
+        "approval_rate": 0.65,
+        "realized_profit_usd": 18576370.04,
+        "profit_per_approved_loan_usd": 508.93,
+        "approved_default_rate": 0.1157,
+        "mean_approved_pd": 0.16897
+      },
+      {
+        "approval_rate": 0.7,
+        "realized_profit_usd": 18500064.0,
+        "profit_per_approved_loan_usd": 470.63,
+        "approved_default_rate": 0.11687,
+        "mean_approved_pd": 0.17084
+      },
+      {
+        "approval_rate": 0.75,
+        "realized_profit_usd": 17726432.87,
+        "profit_per_approved_loan_usd": 420.89,
+        "approved_default_rate": 0.12157,
+        "mean_approved_pd": 0.17568
+      },
+      {
+        "approval_rate": 0.8,
+        "realized_profit_usd": 16788665.91,
+        "profit_per_approved_loan_usd": 373.7,
+        "approved_default_rate": 0.12548,
+        "mean_approved_pd": 0.18011
+      },
+      {
+        "approval_rate": 0.85,
+        "realized_profit_usd": 15478035.94,
+        "profit_per_approved_loan_usd": 324.26,
+        "approved_default_rate": 0.13037,
+        "mean_approved_pd": 0.18538
+      },
+      {
+        "approval_rate": 0.9,
+        "realized_profit_usd": 13188552.49,
+        "profit_per_approved_loan_usd": 260.95,
+        "approved_default_rate": 0.1374,
+        "mean_approved_pd": 0.19244
+      },
+      {
+        "approval_rate": 0.95,
+        "realized_profit_usd": 10541635.57,
+        "profit_per_approved_loan_usd": 197.6,
+        "approved_default_rate": 0.14632,
+        "mean_approved_pd": 0.20218
+      },
+      {
+        "approval_rate": 1.0,
+        "realized_profit_usd": 5945813.86,
+        "profit_per_approved_loan_usd": 105.88,
+        "approved_default_rate": 0.15751,
+        "mean_approved_pd": 0.21535
+      }
+    ]
+  },
+  "vintage_drift": {
+    "score_psi": {
+      "train_to_val": {
+        "psi": 0.00462,
+        "status": "GREEN"
+      },
+      "train_to_test": {
+        "psi": 0.01832,
+        "status": "GREEN"
+      },
+      "val_to_test": {
+        "psi": 0.0177,
+        "status": "GREEN"
+      }
+    },
+    "feature_csi_train_to_val": {
+      "fico_mid": {
+        "csi": 0.02785,
+        "status": "GREEN"
+      },
+      "int_rate": {
+        "csi": 0.0744,
+        "status": "GREEN"
+      },
+      "dti": {
+        "csi": 0.00383,
+        "status": "GREEN"
+      },
+      "loan_amnt": {
+        "csi": 0.03409,
+        "status": "GREEN"
+      },
+      "log_annual_inc": {
+        "csi": 0.00454,
+        "status": "GREEN"
+      },
+      "revol_util": {
+        "csi": 0.09248,
+        "status": "GREEN"
+      },
+      "sub_grade_num": {
+        "csi": 0.01407,
+        "status": "GREEN"
+      },
+      "credit_history_months": {
+        "csi": 0.00511,
+        "status": "GREEN"
+      }
+    },
+    "feature_csi_train_to_test": {
+      "fico_mid": {
+        "csi": 0.17573,
+        "status": "AMBER"
+      },
+      "int_rate": {
+        "csi": 0.15102,
+        "status": "AMBER"
+      },
+      "dti": {
+        "csi": 0.04464,
+        "status": "GREEN"
+      },
+      "loan_amnt": {
+        "csi": 0.0729,
+        "status": "GREEN"
+      },
+      "log_annual_inc": {
+        "csi": 0.00731,
+        "status": "GREEN"
+      },
+      "revol_util": {
+        "csi": 0.33433,
+        "status": "RED"
+      },
+      "sub_grade_num": {
+        "csi": 0.037,
+        "status": "GREEN"
+      },
+      "credit_history_months": {
+        "csi": 0.01801,
+        "status": "GREEN"
+      }
+    }
+  },
+  "global_shap_importance": [
+    {
+      "feature": "sub_grade_num",
+      "mean_abs_shap": 0.48713,
+      "reason_code": "AA02"
+    },
+    {
+      "feature": "term_months",
+      "mean_abs_shap": 0.17389,
+      "reason_code": "AA05"
+    },
+    {
+      "feature": "acc_open_past_24mths",
+      "mean_abs_shap": 0.14025,
+      "reason_code": "AA14"
+    },
+    {
+      "feature": "dti",
+      "mean_abs_shap": 0.13499,
+      "reason_code": "AA04"
+    },
+    {
+      "feature": "fico_mid",
+      "mean_abs_shap": 0.12251,
+      "reason_code": "AA03"
+    },
+    {
+      "feature": "loan_amnt",
+      "mean_abs_shap": 0.10609,
+      "reason_code": "AA19"
+    },
+    {
+      "feature": "loan_to_income",
+      "mean_abs_shap": 0.10364,
+      "reason_code": "AA06"
+    },
+    {
+      "feature": "num_actv_rev_tl",
+      "mean_abs_shap": 0.08681,
+      "reason_code": "AA24"
+    },
+    {
+      "feature": "revol_bal_to_inc",
+      "mean_abs_shap": 0.0744,
+      "reason_code": "AA21"
+    },
+    {
+      "feature": "installment",
+      "mean_abs_shap": 0.06522,
+      "reason_code": "AA20"
+    },
+    {
+      "feature": "home_ownership__MORTGAGE",
+      "mean_abs_shap": 0.05742,
+      "reason_code": "AA27"
+    },
+    {
+      "feature": "mort_acc",
+      "mean_abs_shap": 0.05467,
+      "reason_code": "AA16"
+    }
+  ],
+  "example_adverse_action": {
+    "calibrated_pd": 0.36239,
+    "risk_grade": "F",
+    "actual_default": 0,
+    "loan_amnt": 22000.0,
+    "int_rate": 20.0,
+    "fico_mid": 682.0,
+    "dti": 8.510000228881836,
+    "adverse_action_codes": [
+      {
+        "code": "AA02",
+        "feature": "sub_grade_num",
+        "reason": "Credit risk tier / sub-grade outside target risk appetite",
+        "shap_log_odds_impact": 0.609
+      },
+      {
+        "code": "AA05",
+        "feature": "term_months",
+        "reason": "Extended loan maturity term (60 months) increases default exposure",
+        "shap_log_odds_impact": 0.28434
+      },
+      {
+        "code": "AA14",
+        "feature": "acc_open_past_24mths",
+        "reason": "Too many new credit accounts opened in past 24 months",
+        "shap_log_odds_impact": 0.19837
+      },
+      {
+        "code": "AA25",
+        "feature": "mths_since_recent_inq",
+        "reason": "Very recent credit inquiry activity",
+        "shap_log_odds_impact": 0.13598
+      }
+    ]
+  }
+}

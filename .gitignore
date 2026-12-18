@@ -3,17 +3,25 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
+.coverage
+htmlcov/
+catboost_info/
 .venv/
 venv/
 dist/
 build/
 
-# Raw data, trained models, and generated reports
+# Raw/processed datasets and trained binary artifacts
 data/raw/
 data/processed/
 models/
-reports/
 *.parquet
 *.joblib
+*.csv
+*.csv.gz
 .env
 .DS_Store
+
+# Keep committed summary JSON in reports/
+reports/*
+!reports/evaluation_summary.json

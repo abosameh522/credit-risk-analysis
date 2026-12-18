@@ -1,18 +1,34 @@
 dataset:
-  n_rows: 50000
+  source_url: "https://huggingface.co/datasets/codesignal/lending-club-loan-accepted/resolve/main/accepted_2007_to_2018Q4.csv"
+  parquet_path: "data/processed/lendingclub_2013_2018.parquet"
+  target_rows: 300000
+  min_year: 2013
+  max_year: 2018
   random_seed: 42
-  raw_path: "data/raw/credit_loans.parquet"
 
 split:
-  train_end_year: 2022
-  val_year: 2023
-  test_year: 2024
+  train_start_year: 2013
+  train_end_year: 2016
+  val_year: 2017
+  test_year: 2018
 
 economics:
-  # Expected financial impact per loan decision (USD)
-  avg_default_loss_usd: 8500.0
-  avg_good_loan_profit_usd: 1400.0
+  # Loss Given Default for unsecured consumer loans (net of recoveries & collection cost)
+  lgd: 0.65
+  # Exposure At Default fraction of original principal at default time
+  ead_factor: 0.78
+  # Annualized cost of funds + servicing overhead
+  funding_cost_rate: 0.045
+  servicing_cost_rate: 0.010
+  # Prepayment haircut on contractual interest (borrowers prepay early)
+  prepayment_haircut: 0.80
+
+modeling:
+  n_bootstrap: 1000
+  calibration_method: "isotonic"
+  cv_folds: 5
 
 paths:
-  model_path: "models/credit_risk_model.joblib"
-  metrics_path: "reports/evaluation_metrics.json"
+  model_path: "models/underwriting_bundle.joblib"
+  metrics_path: "reports/evaluation_summary.json"
+  figures_dir: "docs/images"
