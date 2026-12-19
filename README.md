@@ -71,7 +71,7 @@ All models are trained strictly on `2013–2016`, tuned/calibrated on `2017`, an
 
 Rather than flat dollar constants, each application is underwritten via loan-level Expected Profit:
 
-$$\text{Expected Profit}_i = (1 - \widehat{\text{PD}}_i) \cdot \text{NetInterestMargin}(\text{loan\_amnt}_i, r_i, T_i) - \widehat{\text{PD}}_i \cdot \text{LGD} \cdot \text{EAD}_i$$
+$$\text{ExpectedProfit}_i = (1 - \widehat{\text{PD}}_i) \cdot \text{NetInterestMargin}(\text{LoanAmount}_i, r_i, T_i) - \widehat{\text{PD}}_i \cdot \text{LGD} \cdot \text{EAD}_i$$
 
 with unsecured consumer `LGD = 0.65`, `EAD = 0.78 × loan_amnt`, funding + servicing carry `5.5%/yr`, and an `80%` prepayment haircut on contractual amortized interest.
 
@@ -143,9 +143,42 @@ make train
 make lint
 make test
 
-# 5. Build and run containerized underwriting API
+# 5. Build and run containerized underwriting API (run after step 3 so ./models/ exists)
 docker build -t credit-risk-underwriting .
 docker run -p 8000:8000 -v $(pwd)/models:/app/models credit-risk-underwriting
 ```
 
+---
+
+## Project Structure
+
+```text
+├── configs/training.yaml              # Streaming, vintage splits, LGD/EAD & monotonic settings
+├── docs/images/                       # Committed ROC/KS, calibration/PSI, profit & SHAP charts
+├── reports/evaluation_summary.json    # Committed full 300k-loan evaluation & drift metrics
+├── scripts/fetch_data.py              # Streaming HuggingFace LendingClub Parquet builder
+├── src/credit_risk/
+│   ├── api.py                         # FastAPI service (/health, /underwrite, /underwrite/batch)
+│   ├── cli.py                         # CLI (fetch, train, serve)
+│   ├── config.py                      # Typed YAML configuration models
+│   ├── data.py                        # Vintage splitting, cleaning & CI synthetic fixture
+│   ├── drift.py                       # Score PSI & feature CSI vintage drift monitor
+│   ├── economics.py                   # Loan-level PD × LGD × EAD underwriting frontier
+│   ├── explain.py                     # TreeSHAP global drivers & top-4 ECOA AA* reason codes
+│   ├── features.py                    # Origination feature engineering & monotonic mapping
+│   ├── metrics.py                     # ROC-AUC, Gini, KS, PR-AUC, Brier, ECE, Bootstrap CIs
+│   ├── plots.py                       # Publication-grade Matplotlib chart suite
+│   ├── scorecard.py                   # Monotonic WoE binning, IV & regulatory scorecard
+│   ├── train.py                       # 5-model training + OOF stacking + 2017 recalibration
+│   └── validate.py                    # Schema & 40-column post-origination leakage guard
+├── tests/                             # 27 unit & integration tests (87% coverage)
+├── Dockerfile
+├── Makefile
+└── pyproject.toml
+```
+
 Full machine-readable evaluation results are committed in [`reports/evaluation_summary.json`](reports/evaluation_summary.json).
+
+## License
+
+MIT License — see [LICENSE](LICENSE).
